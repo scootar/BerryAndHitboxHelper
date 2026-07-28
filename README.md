@@ -1,7 +1,7 @@
 # BerryAndHitboxHelper
 A plugin developed for Killer Queen Black that reveals various hitboxes and future trajectories of both held and airborne berries.
 
-INSTALLATION TUTORIAL (and brief demo): [https://youtu.be/oU_jVhvwPco](url)
+INSTALLATION TUTORIAL (and brief demo): [https://youtu.be/oU_jVhvwPco](https://youtu.be/oU_jVhvwPco)
 
 Thanks for trying out my plugin!
 
