@@ -7,9 +7,9 @@ INSTALLATION TUTORIAL (and brief demo): [https://youtu.be/oU_jVhvwPco](https://y
 
 Thanks for trying out my plugin!
 
-The controls are as follows:
-P - Toggle hitbox visibility (works in online and local play)
-T - Toggle berry trajectory prediction visibility (works in ONLY local)
+The controls are as follows: </p>
+- P: Toggle hitbox visibility (works in online and local play)
+- T: Toggle berry trajectory prediction visibility (works in ONLY local)
 
 
 (For those who hate seeing a console window when they play KQB)
