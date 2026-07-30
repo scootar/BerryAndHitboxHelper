@@ -35,12 +35,20 @@ namespace HitboxHelper
         {
             if (Input.GetKeyDown(KeyCode.P))
             {
+                if (!RefreshLocalFeatureAvailability())
+                {
+                    ShowHitboxes = false;
+                    HitboxOverlay.Clear();
+                    Logger.LogInfo("Hitboxes are only available in local matches.");
+                    return;
+                }
+
                 ShowHitboxes = !ShowHitboxes;
                 Logger.LogInfo("Hitboxes " + (ShowHitboxes ? "ON" : "OFF"));
             }
             if (Input.GetKeyDown(KeyCode.T))
             {
-                if (!RefreshBerryTrajectoryAvailability())
+                if (!RefreshLocalFeatureAvailability())
                 {
                     ShowBerryBounce = false;
                     BerryTrajectories.Clear();
@@ -58,17 +66,17 @@ namespace HitboxHelper
 
         private void OnGUI()
         {
-            if (ShowHitboxes)
+            if (ShowHitboxes && RefreshLocalFeatureAvailability())
             {
                 HitboxOverlay.Draw();
             }
-            if (ShowBerryBounce && RefreshBerryTrajectoryAvailability())
+            if (ShowBerryBounce && RefreshLocalFeatureAvailability())
             {
                 BerryTrajectories.Draw();
             }
         }
 
-        internal static bool RefreshBerryTrajectoryAvailability()
+        internal static bool RefreshLocalFeatureAvailability()
         {
             MatchClient currentClient = null;
             GameManager gameManager = null;
@@ -118,18 +126,20 @@ namespace HitboxHelper
             }
 
             bool isLocalMatch = gameManagerIsLocal || hasLocalSimulation || clientIsLocal || clientMatchTypeIsLocal;
-            SetBerryTrajectoryAvailability(isLocalMatch);
+            SetLocalFeatureAvailability(isLocalMatch);
 
             return isLocalMatch;
         }
 
-        internal static void SetBerryTrajectoryAvailability(bool isLocalMatch)
+        internal static void SetLocalFeatureAvailability(bool isLocalMatch)
         {
             BerryTrajectories.SetLocalGameActive(isLocalMatch);
 
             if (!isLocalMatch)
             {
+                ShowHitboxes = false;
                 ShowBerryBounce = false;
+                HitboxOverlay.Clear();
                 BerryTrajectories.Clear();
             }
         }
@@ -190,12 +200,16 @@ namespace HitboxHelper
         {
             if (__instance == null)
             {
-                HitboxOverlayPlugin.SetBerryTrajectoryAvailability(false);
+                HitboxOverlayPlugin.SetLocalFeatureAvailability(false);
                 return;
             }
 
             bool isLocalMatch = __instance.isLocalMatch || __instance.matchType == MatchType.Local;
-            HitboxOverlayPlugin.SetBerryTrajectoryAvailability(isLocalMatch);
+            HitboxOverlayPlugin.SetLocalFeatureAvailability(isLocalMatch);
+            if (!isLocalMatch)
+            {
+                return;
+            }
 
             if (__instance.gameLogic == null)
             {
@@ -287,6 +301,11 @@ namespace HitboxHelper
         private static readonly Dictionary<uint, HitboxInfo> Hitboxes =
             new Dictionary<uint, HitboxInfo>();
         private const float StaleHitboxSeconds = 0.2f;
+
+        public static void Clear()
+        {
+            Hitboxes.Clear();
+        }
 
         public static List<HitboxSnapshot> GetHitboxSnapshots()
         {
